@@ -857,3 +857,361 @@ footer {
           <div class="game-result" id="huntCounter">Hearts found: 0 / 3</div>
           <button class="secondary-btn" id="resetHunt">Play Again ↻</button>
           <div class="game-result" id="huntResult"></div
+                                                     
+          <div class="game-result" id="huntResult"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FRIENDSHIP QUIZ -->
+  <section class="content-section quiz-section photo-section" id="quiz">
+    <div class="section-inner">
+      <h2 class="section-heading">The Friendship Quiz 💞</h2>
+      <p class="section-subtitle">
+        Eight funny questions about school memories and friendship!
+      </p>
+      <div class="quiz-card">
+        <div id="quizPlay">
+          <div class="quiz-top">
+            <span id="quizCount">Question 1 of 8</span>
+            <span id="quizPercent">0% completed</span>
+          </div>
+          <div class="progress-track">
+            <div id="quizProgress"></div>
+          </div>
+          <h3 id="quizQuestion"></h3>
+          <div id="quizAnswers"></div>
+          <div class="quiz-navigation">
+            <button class="secondary-btn" id="quizPrevious" disabled>← Previous</button>
+            <button class="primary-btn" id="quizNext">Next →</button>
+          </div>
+        </div>
+        <div id="quizResult" class="hidden">
+          <div style="font-size:60px;">🏆💗🎉</div>
+          <h3>Friendship Champion!</h3>
+          <p id="quizSummary"></p>
+          <button class="primary-btn" id="replayQuiz">Play Again ↻</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL SURPRISE -->
+  <section class="content-section surprise-section photo-section" id="surprise">
+    <div class="section-inner">
+      <div style="font-size:65px;">💝🎂✨</div>
+      <h2>One Last Surprise!</h2>
+      <p>
+        A special day deserves a special ending.
+        There is one more little message waiting just for you.
+      </p>
+      <button class="primary-btn" id="finalSurpriseButton" style="margin-top:28px;">
+        Reveal My Final Surprise 💗
+      </button>
+      <div class="surprise-message" id="finalSurpriseMessage">
+        Etse, may your life be filled with happiness, peace,
+        beautiful opportunities and unforgettable memories.
+        Keep shining, keep smiling, and never stop believing
+        in the wonderful things ahead of you.
+        <div style="font-family:'Dancing Script',cursive;font-size:30px;margin-top:15px;">
+          You deserve all the beautiful things in life! ❤️
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Made with 💗, friendship and beautiful memories.
+    <br>A little birthday website created especially for Etse. 🎀
+  </footer>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+function goTo(id) {
+  $(id).scrollIntoView({ behavior: "smooth" });
+}
+
+function showToast(message) {
+  const toast = $("toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(window.toastTimer);
+  window.toastTimer = setTimeout(() => toast.classList.remove("show"), 2500);
+}
+
+/* PASSWORD */
+const entranceMusic = $("entranceMusic");
+const birthdayMusic = $("birthdayMusic");
+
+$("passwordForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  if ($("passwordInput").value.trim() !== "0707") {
+    $("gateMessage").textContent = "Incorrect code! Please try again. 💗";
+    $("passwordInput").value = "";
+    return;
+  }
+
+  $("gateMessage").textContent = "Welcome to your celebration! 🎉";
+  entranceMusic.pause();
+  $("gate").style.display = "none";
+  $("portal").classList.add("show");
+
+  try {
+    await birthdayMusic.play();
+    $("musicToggle").textContent = "♫ Pause Music";
+  } catch (error) {
+    $("musicToggle").textContent = "♫ Play Music";
+  }
+
+  startFloating();
+  confetti(100);
+  $("home").scrollIntoView();
+});
+
+/* MUSIC */
+$("musicToggle").addEventListener("click", async () => {
+  if (birthdayMusic.paused) {
+    try {
+      await birthdayMusic.play();
+      $("musicToggle").textContent = "♫ Pause Music";
+    } catch {
+      showToast("Please check your birthday music file.");
+    }
+  } else {
+    birthdayMusic.pause();
+    $("musicToggle").textContent = "♫ Play Music";
+  }
+});
+
+/* FLOATING DECORATIONS */
+let floatingStarted = false;
+
+function startFloating() {
+  if (floatingStarted) return;
+  floatingStarted = true;
+
+  setInterval(() => {
+    const item = document.createElement("span");
+    item.className = "float-item";
+    item.textContent = ["🎈","💗","✨","💕","🌸"][
+      Math.floor(Math.random() * 5)
+    ];
+    item.style.left = Math.random() * 95 + "%";
+    item.style.fontSize = "25px";
+    item.style.animationDuration = (7 + Math.random() * 5) + "s";
+    $("floatingLayer").appendChild(item);
+    setTimeout(() => item.remove(), 13000);
+  }, 900);
+}
+
+/* CONFETTI */
+function confetti(amount = 60) {
+  const colors = ["#f27da8","#f5c66b","#ffffff","#b68bd1"];
+
+  for (let i = 0; i < amount; i++) {
+    const piece = document.createElement("span");
+    piece.className = "confetti-piece";
+    piece.style.left = Math.random() * 100 + "vw";
+    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+    piece.style.animationDelay = Math.random() + "s";
+    document.body.appendChild(piece);
+    setTimeout(() => piece.remove(), 5500);
+  }
+}
+
+/* MYSTERY GIFT */
+$("giftButton").addEventListener("click", () => {
+  $("giftResult").textContent =
+    "🎁 Your gift is a lifetime supply of laughter, happiness and beautiful friendship! 💗";
+  $("giftButton").textContent = "Gift Opened! 🎉";
+  $("giftButton").disabled = true;
+  confetti(40);
+});
+
+/* BIRTHDAY WISH */
+$("cakeButton").addEventListener("click", () => {
+  $("cakeResult").textContent =
+    "🕯️ Close your eyes and make a wish! May your dreams come true! 💖";
+  $("cakeButton").textContent = "Wish Sent! ✨";
+  confetti(35);
+});
+
+/* HIDDEN HEART GAME */
+const heartCells = [...document.querySelectorAll(".heart-cell")];
+let hiddenHearts = [];
+let found = 0;
+let finished = false;
+
+function resetHearts() {
+  hiddenHearts = [];
+
+  while (hiddenHearts.length < 3) {
+    const number = Math.floor(Math.random() * 9);
+    if (!hiddenHearts.includes(number)) hiddenHearts.push(number);
+  }
+
+  found = 0;
+  finished = false;
+
+  heartCells.forEach(cell => {
+    cell.textContent = "?";
+    cell.disabled = false;
+    cell.classList.remove("found");
+  });
+
+  $("huntCounter").textContent = "Hearts found: 0 / 3";
+  $("huntResult").textContent = "";
+}
+
+heartCells.forEach((cell, index) => {
+  cell.addEventListener("click", () => {
+    if (finished || cell.disabled) return;
+
+    cell.disabled = true;
+
+    if (hiddenHearts.includes(index)) {
+      cell.textContent = "💗";
+      cell.classList.add("found");
+      found++;
+      $("huntCounter").textContent = "Hearts found: " + found + " / 3";
+
+      if (found === 3) {
+        finished = true;
+        $("huntResult").textContent =
+          "Amazing! You found all three hearts! Our friendship deserves a million hearts! 💕";
+        confetti(60);
+      } else {
+        showToast("You found a heart! 💗");
+      }
+    } else {
+      cell.textContent = "🌸";
+      showToast("Not this one! Try another box. 🌸");
+    }
+  });
+});
+
+$("resetHunt").addEventListener("click", resetHearts);
+resetHearts();
+
+/* EIGHT-QUESTION QUIZ */
+const questions = [
+  {
+    q: "During a school break, what is our most likely mission?",
+    a: ["Find something to eat 🍪","Discuss world problems 🌍","Laugh for no reason 😂","All of the above! 😄"]
+  },
+  {
+    q: "When someone says the exam is easy, what happens next?",
+    a: ["Everyone relaxes 😎","Someone starts panicking 😂","We remember everything","A little of all three!"]
+  },
+  {
+    q: "If our school memories became a movie, what genre would it be?",
+    a: ["Comedy 😂","Adventure 🌍","Mystery 🤔","A movie nobody can explain! 🎬"]
+  },
+  {
+    q: "When the teacher announces group work, what happens?",
+    a: ["Serious teamwork 📚","Lots of discussion 🗣️","A little laughter 😂","All of these!"]
+  },
+  {
+    q: "Which school item best represents our friendship?",
+    a: ["A notebook of memories 📓","A never-ending pen ✍️","A ruler 📏","A snack shared during break 🍿"]
+  },
+  {
+    q: "If our friendship had a school subject, what would it be?",
+    a: ["Advanced Laughter 😂","History of Funny Memories 📚","Teamwork and Support 🤝","Friendship Studies 💗"]
+  },
+  {
+    q: "At a school reunion, what would happen first?",
+    a: ["Retell old memories 🥹","Laugh about the past 😂","Look at old notes 📓","Everything at once!"]
+  },
+  {
+    q: "What is the best friendship homework?",
+    a: ["Keep smiling 😊","Make beautiful memories 💕","Support each other 🤝","Do all three forever! 💗"]
+  }
+];
+
+let questionIndex = 0;
+let answers = Array(8).fill(null);
+
+function renderQuiz() {
+  const question = questions[questionIndex];
+  $("quizCount").textContent = `Question ${questionIndex + 1} of 8`;
+
+  const completed = answers.filter(answer => answer !== null).length;
+  $("quizPercent").textContent = Math.round(completed / 8 * 100) + "% completed";
+  $("quizProgress").style.width = ((questionIndex + 1) / 8 * 100) + "%";
+  $("quizQuestion").textContent = question.q;
+  $("quizAnswers").innerHTML = "";
+
+  question.a.forEach((answer, index) => {
+    const button = document.createElement("button");
+    button.className = "quiz-answer";
+    button.textContent = answer;
+
+    if (answers[questionIndex] === index) {
+      button.classList.add("selected");
+    }
+
+    button.addEventListener("click", () => {
+      answers[questionIndex] = index;
+      renderQuiz();
+    });
+
+    $("quizAnswers").appendChild(button);
+  });
+
+  $("quizPrevious").disabled = questionIndex === 0;
+  $("quizNext").textContent =
+    questionIndex === 7 ? "Finish Quiz 🎉" : "Next →";
+}
+
+$("quizPrevious").addEventListener("click", () => {
+  if (questionIndex > 0) {
+    questionIndex--;
+    renderQuiz();
+  }
+});
+
+$("quizNext").addEventListener("click", () => {
+  if (answers[questionIndex] === null) {
+    showToast("Choose an answer first! 💗");
+    return;
+  }
+
+  if (questionIndex < 7) {
+    questionIndex++;
+    renderQuiz();
+  } else {
+    $("quizPlay").classList.add("hidden");
+    $("quizResult").classList.remove("hidden");
+    $("quizSummary").textContent =
+      "You completed all eight questions! There are no wrong answers in friendship. Every answer is another reason to smile. Keep being wonderful, Etse! 💗";
+    confetti(100);
+  }
+});
+
+$("replayQuiz").addEventListener("click", () => {
+  questionIndex = 0;
+  answers = Array(8).fill(null);
+  $("quizResult").classList.add("hidden");
+  $("quizPlay").classList.remove("hidden");
+  renderQuiz();
+});
+
+renderQuiz();
+
+/* FINAL SURPRISE */
+$("finalSurpriseButton").addEventListener("click", () => {
+  $("finalSurpriseMessage").style.display = "block";
+  $("finalSurpriseButton").textContent = "Surprise Revealed! 💖";
+  confetti(120);
+  showToast("A little happiness, just for you! 🎉");
+});
+</script>
+
+</body>
+  </html>
+  
