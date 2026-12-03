@@ -1,0 +1,859 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8a6c1">
+<title>Happy Birthday, Etse! 🎂</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Nunito:wght@400;500;600;700;800;900&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --pink: #f27da8;
+  --deep: #d94d83;
+  --light: #ffe5ef;
+  --cream: #fffaf6;
+  --gold: #f5c66b;
+  --ink: #493344;
+  --purple: #80618f;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  color: var(--ink);
+  background: var(--cream);
+  overflow-x: hidden;
+}
+
+button { font-family: inherit; cursor: pointer; }
+
+button:focus-visible, input:focus-visible, a:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+
+.hidden { display: none !important; }
+
+/* PHOTO BACKGROUNDS */
+.photo-section {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  isolation: isolate;
+}
+
+.photo-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(135deg, rgba(255,226,239,.76), rgba(255,246,235,.62));
+}
+
+#gate {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  background-image: url("https://images.unsplash.com/photo-1530103862676-de8c9debad1f?auto=format&fit=crop&w=1800&q=85");
+  background-position: center;
+}
+
+#gate::before {
+  background: linear-gradient(135deg, rgba(80,34,66,.50), rgba(181,73,120,.30));
+}
+
+.gate-card {
+  width: min(440px, 100%);
+  padding: 38px 27px;
+  border-radius: 28px;
+  background: rgba(255,250,248,.94);
+  text-align: center;
+  box-shadow: 0 20px 65px rgba(54,20,42,.24);
+  backdrop-filter: blur(10px);
+  animation: rise .9s ease;
+}
+
+.gate-icon { font-size: 55px; margin-bottom: 12px; }
+
+.script {
+  font-family: 'Dancing Script', cursive;
+}
+
+.gate-card h1 {
+  font-family: 'Dancing Script', cursive;
+  color: var(--deep);
+  font-size: clamp(38px, 9vw, 54px);
+  margin-bottom: 8px;
+}
+
+.gate-card p { line-height: 1.7; margin-bottom: 20px; }
+
+#passwordInput {
+  width: 100%;
+  padding: 15px;
+  border: 2px solid #f3b7cd;
+  border-radius: 14px;
+  background: white;
+  text-align: center;
+  font-size: 22px;
+  letter-spacing: 9px;
+  margin-bottom: 14px;
+}
+
+.primary-btn, .secondary-btn {
+  border: 0;
+  border-radius: 30px;
+  padding: 13px 24px;
+  font-size: 15px;
+  font-weight: 900;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, #ef77a3, #d94d83);
+  color: white;
+  box-shadow: 0 8px 20px #d94d8340;
+}
+
+.secondary-btn {
+  background: white;
+  color: var(--deep);
+  border: 1px solid #f3b7cd;
+}
+
+.primary-btn:hover, .secondary-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px #a33b6330;
+}
+
+#gateMessage {
+  min-height: 24px;
+  color: #c23d69;
+  font-weight: 800;
+  margin-top: 12px;
+}
+
+/* MAIN WEBSITE */
+#portal { display: none; }
+#portal.show { display: block; }
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 5%;
+  background: rgba(255,250,248,.94);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 3px 18px #6a31501a;
+}
+
+.logo {
+  color: var(--deep);
+  font-family: 'Dancing Script', cursive;
+  font-size: 27px;
+  font-weight: 700;
+}
+
+.nav-actions { display: flex; gap: 8px; align-items: center; }
+
+.nav-btn {
+  border: 0;
+  border-radius: 20px;
+  background: var(--light);
+  color: var(--deep);
+  padding: 9px 13px;
+  font-weight: 900;
+}
+
+nav a {
+  color: var(--deep);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.hero {
+  min-height: 88vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 70px 20px;
+  color: white;
+  background-image: url("https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=2000&q=90");
+}
+
+.hero::before {
+  background: linear-gradient(135deg, rgba(90,28,66,.40), rgba(161,54,100,.35));
+}
+
+.hero-content { max-width: 760px; }
+
+.hero-tag {
+  display: inline-block;
+  padding: 9px 18px;
+  border-radius: 30px;
+  background: #ffffff32;
+  border: 1px solid #ffffff77;
+  margin-bottom: 20px;
+  letter-spacing: 2px;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.hero h1 {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(55px, 12vw, 100px);
+  line-height: 1.1;
+  text-shadow: 0 5px 25px #4d1a3d66;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  max-width: 590px;
+  margin: auto;
+  font-size: clamp(16px, 3vw, 20px);
+  line-height: 1.8;
+}
+
+.hero .primary-btn {
+  margin-top: 30px;
+  background: white;
+  color: var(--deep);
+}
+
+.scroll-note { margin-top: 35px; font-size: 13px; }
+
+/* GENERAL SECTIONS */
+section.content-section {
+  padding: 85px 6%;
+  text-align: center;
+}
+
+.section-heading {
+  font-family: 'Dancing Script', cursive;
+  color: var(--deep);
+  font-size: clamp(39px, 7vw, 58px);
+  margin-bottom: 12px;
+}
+
+.section-subtitle {
+  max-width: 650px;
+  margin: 0 auto 35px;
+  line-height: 1.8;
+  color: #806b78;
+}
+
+.section-inner { max-width: 1050px; margin: auto; }
+
+/* LETTER */
+.letter-section {
+  background-image: url("https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1800&q=85");
+}
+
+.letter-section::before {
+  background: rgba(255,249,243,.82);
+}
+
+.letter-paper {
+  max-width: 760px;
+  margin: 30px auto 0;
+  padding: clamp(25px, 6vw, 55px);
+  text-align: left;
+  border-radius: 5px 18px 5px 18px;
+  background:
+    repeating-linear-gradient(
+      transparent 0px,
+      transparent 34px,
+      #e7dce7 35px
+    ),
+    #fffefa;
+  box-shadow: 0 15px 45px #714c5b24;
+  border-left: 5px solid #ef9bb8;
+  line-height: 2.15;
+  font-size: 16px;
+  position: relative;
+}
+
+.letter-paper::before {
+  content: "✿";
+  position: absolute;
+  right: 25px;
+  top: 12px;
+  color: #e98eaf;
+  font-size: 30px;
+}
+
+.letter-paper p { margin-bottom: 15px; }
+
+.letter-paper .handwriting {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(21px, 4vw, 28px);
+  line-height: 1.65;
+  color: #60465a;
+}
+
+.signature {
+  font-family: 'Dancing Script', cursive;
+  color: var(--deep);
+  font-size: 29px;
+  text-align: right;
+  margin-top: 20px;
+}
+
+/* AMHARIC */
+.amharic-section {
+  background-image: url("https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1800&q=85");
+}
+
+.amharic-section::before {
+  background: rgba(255,220,234,.78);
+}
+
+.amharic-card {
+  max-width: 800px;
+  margin: 30px auto 0;
+  background: rgba(255,255,255,.94);
+  padding: clamp(25px, 6vw, 48px);
+  border-radius: 25px;
+  box-shadow: 0 15px 40px #8d416222;
+  border: 1px solid #ffffff;
+}
+
+.amharic-card p {
+  font-family: 'Noto Sans Ethiopic', sans-serif;
+  color: #c23f79;
+  font-size: clamp(17px, 3.5vw, 21px);
+  line-height: 2.2;
+}
+
+/* PHOTO BREAK */
+.photo-break {
+  min-height: 350px;
+  background-image: url("https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=1800&q=85");
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+  padding: 45px 20px;
+}
+
+.photo-break::before {
+  background: rgba(78,29,61,.32);
+}
+
+.photo-break h2 {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(42px, 8vw, 70px);
+  text-shadow: 0 3px 15px #4a173a88;
+}
+
+/* GAMES */
+.games-section {
+  background-image: url("https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=1800&q=85");
+}
+
+.games-section::before {
+  background: rgba(255,245,249,.88);
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 35px;
+}
+
+.game-card {
+  background: rgba(255,255,255,.96);
+  padding: 27px 20px;
+  border-radius: 22px;
+  box-shadow: 0 12px 35px #81435b1c;
+  border: 1px solid #ffe0ec;
+  transition: transform .25s;
+}
+
+.game-card:hover { transform: translateY(-7px); }
+
+.game-icon { font-size: 49px; margin-bottom: 12px; }
+
+.game-card h3 {
+  color: var(--deep);
+  margin-bottom: 10px;
+  font-size: 20px;
+}
+
+.game-card p {
+  line-height: 1.7;
+  font-size: 14px;
+  min-height: 50px;
+  margin-bottom: 18px;
+}
+
+.game-result {
+  min-height: 45px;
+  margin-top: 15px;
+  color: var(--deep);
+  font-weight: 900;
+  line-height: 1.6;
+}
+
+/* HEART HUNT */
+.heart-board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+  max-width: 250px;
+  margin: 15px auto;
+}
+
+.heart-cell {
+  border: 2px solid #f8c2d6;
+  border-radius: 15px;
+  aspect-ratio: 1;
+  background: #fff0f6;
+  font-size: 27px;
+  transition: .2s;
+}
+
+.heart-cell:hover { transform: scale(1.06); }
+.heart-cell.found { background: #ffe0eb; }
+
+/* QUIZ */
+.quiz-section {
+  background-image: url("https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1800&q=85");
+}
+
+.quiz-section::before {
+  background: rgba(255,235,244,.90);
+}
+
+.quiz-card {
+  max-width: 760px;
+  margin: auto;
+  padding: clamp(23px, 5vw, 42px);
+  background: white;
+  border-radius: 25px;
+  box-shadow: 0 15px 45px #82425e24;
+  text-align: left;
+}
+
+.quiz-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--deep);
+  font-weight: 900;
+  margin-bottom: 15px;
+}
+
+.progress-track {
+  height: 9px;
+  border-radius: 20px;
+  background: #f8e2eb;
+  overflow: hidden;
+  margin-bottom: 28px;
+}
+
+#quizProgress {
+  width: 12.5%;
+  height: 100%;
+  background: linear-gradient(90deg, #f4a2bf, #d94d83);
+  transition: width .3s;
+}
+
+#quizQuestion {
+  font-size: clamp(20px, 4vw, 26px);
+  line-height: 1.5;
+  color: #57394d;
+  margin-bottom: 20px;
+}
+
+.quiz-answer {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: #fff6f9;
+  border: 2px solid #f5d5e2;
+  border-radius: 13px;
+  padding: 13px 16px;
+  margin: 10px 0;
+  color: #60475a;
+  font-size: 15px;
+  font-weight: 800;
+  transition: .2s;
+}
+
+.quiz-answer:hover { background: #ffe6ef; }
+
+.quiz-answer.selected {
+  background: #fbd3e2;
+  border-color: var(--deep);
+  color: #a42e61;
+}
+
+.quiz-navigation {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.quiz-navigation button:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+#quizResult {
+  text-align: center;
+  padding: 15px 0;
+}
+
+#quizResult h3 {
+  font-family: 'Dancing Script', cursive;
+  color: var(--deep);
+  font-size: 43px;
+  margin-bottom: 12px;
+}
+
+#quizResult p { line-height: 1.8; margin-bottom: 20px; }
+
+/* FINAL SURPRISE */
+.surprise-section {
+  background-image: url("https://images.unsplash.com/photo-1530103862676-de8c9debad1f?auto=format&fit=crop&w=1800&q=90");
+  color: white;
+  padding: 100px 20px !important;
+}
+
+.surprise-section::before {
+  background: linear-gradient(135deg, rgba(100,30,72,.40), rgba(182,67,117,.40));
+}
+
+.surprise-section h2 {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(48px, 10vw, 82px);
+  margin-bottom: 20px;
+}
+
+.surprise-section p {
+  max-width: 650px;
+  margin: auto;
+  line-height: 1.9;
+  font-size: 18px;
+}
+
+.surprise-message {
+  display: none;
+  max-width: 650px;
+  margin: 25px auto 0;
+  padding: 25px;
+  border-radius: 20px;
+  background: #ffffffed;
+  color: var(--deep);
+  font-weight: 900;
+  line-height: 1.8;
+}
+
+footer {
+  padding: 25px 15px;
+  text-align: center;
+  background: #fff0f5;
+  color: #95677d;
+  font-size: 13px;
+}
+
+/* FLOATING DECORATIONS */
+.floating-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 80;
+  overflow: hidden;
+}
+
+.float-item {
+  position: absolute;
+  bottom: -60px;
+  animation: floatUp linear forwards;
+  opacity: .85;
+}
+
+@keyframes floatUp {
+  to { transform: translateY(-115vh) rotate(35deg); opacity: 0; }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.confetti-piece {
+  position: fixed;
+  top: -15px;
+  width: 9px;
+  height: 14px;
+  z-index: 120;
+  pointer-events: none;
+  animation: confettiFall 3.2s linear forwards;
+}
+
+@keyframes confettiFall {
+  to { transform: translateY(110vh) rotate(760deg); opacity: 0; }
+}
+
+#toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  z-index: 150;
+  padding: 13px 22px;
+  border-radius: 30px;
+  background: #57334c;
+  color: white;
+  font-weight: 800;
+  transition: transform .3s;
+  text-align: center;
+  width: max-content;
+  max-width: 90%;
+}
+
+#toast.show { transform: translateX(-50%) translateY(0); }
+
+@media(max-width: 760px) {
+  .game-grid { grid-template-columns: 1fr; }
+  .game-card p { min-height: 0; }
+  nav { padding: 11px 4%; }
+  nav a { display: none; }
+  section.content-section { padding: 65px 5%; }
+  .hero { min-height: 80vh; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="floating-layer" id="floatingLayer"></div>
+<div id="toast"></div>
+
+<!-- PASSWORD ENTRANCE -->
+<div id="gate" class="photo-section">
+  <div class="gate-card">
+    <div class="gate-icon">🎀🎂🎈</div>
+    <h1>A Little Surprise!</h1>
+    <p>
+      Someone special has a birthday surprise waiting.
+      Enter the secret code to open your celebration!
+    </p>
+
+    <form id="passwordForm">
+      <input
+        id="passwordInput"
+        type="password"
+        inputmode="numeric"
+        maxlength="4"
+        placeholder="••••"
+        aria-label="Secret password"
+        required
+      >
+      <button class="primary-btn" type="submit" id="unlockButton">
+        Open My Surprise 💝
+      </button>
+    </form>
+
+    <div id="gateMessage" aria-live="polite"></div>
+    <p style="font-size:12px;color:#997b8c;margin-top:10px;">
+      Made with friendship, memories and love. ✨
+    </p>
+  </div>
+</div>
+
+<!-- AUDIO -->
+<audio id="entranceMusic" loop preload="auto">
+  <source src="assets/audio/surprise.oga" type="audio/ogg">
+</audio>
+
+<audio id="birthdayMusic" loop preload="auto">
+  <source src="assets/audio/birthday-song.m4a" type="audio/mp4">
+</audio>
+
+<!-- MAIN PORTAL -->
+<div id="portal">
+
+  <nav>
+    <div class="logo">Etse's Celebration ✨</div>
+    <div class="nav-actions">
+      <a href="#letter">Letter</a>
+      <a href="#games">Games</a>
+      <a href="#quiz">Quiz</a>
+      <button class="nav-btn" id="musicToggle">♫ Play Music</button>
+    </div>
+  </nav>
+
+  <!-- HOME -->
+  <header class="hero photo-section" id="home">
+    <div class="hero-content">
+      <div class="hero-tag">A SPECIAL DAY • A SPECIAL PERSON</div>
+      <h1>Happy Birthday, Etse! 🎂</h1>
+      <p>
+        Today is all about celebrating you, your beautiful personality,
+        and all the happiness you bring into the world.
+      </p>
+      <button class="primary-btn" onclick="goTo('letter')">
+        Discover Your Surprise 💗
+      </button>
+      <div class="scroll-note">↓ A little journey of memories and happiness ↓</div>
+    </div>
+  </header>
+
+  <!-- ENGLISH LETTER -->
+  <section class="content-section letter-section photo-section" id="letter">
+    <div class="section-inner">
+      <h2 class="section-heading">A Letter For You 💌</h2>
+      <p class="section-subtitle">
+        Some words are better written from the heart.
+      </p>
+
+      <article class="letter-paper">
+        <p class="handwriting">Dear Etse,</p>
+
+        <p class="handwriting">
+          Today is your birthday! I wish you 12 months of happiness,
+          52 weeks of fun, 365 days of success, 8,760 hours of good health,
+          52,600 minutes of good luck, and 3,153,600 seconds of joy.
+        </p>
+
+        <p class="handwriting">
+          On this special day, remember that you are loved, cherished,
+          and unique. You bring joy to everyone around you.
+        </p>
+
+        <p class="handwriting">
+          We've created laughter, shared memories, and made ordinary
+          school days special. I'm truly glad our paths crossed.
+          Here's to more laughter, more adventures, more achievements,
+          and many beautiful chapters ahead!
+        </p>
+
+        <p class="handwriting">
+          Happy birthday, Etse! May your day be as wonderful as you are.
+          Cheers to an amazing friend! Wishing you a year full of joy
+          and success.
+        </p>
+
+        <div class="signature">With warm wishes ❤️</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- AMHARIC MESSAGE -->
+  <section class="content-section amharic-section photo-section" id="amharic">
+    <div class="section-inner">
+      <h2 class="section-heading">በአማርኛ የተጻፈ መልእክት 💗</h2>
+      <p class="section-subtitle">A birthday wish from the heart.</p>
+
+      <div class="amharic-card">
+        <p>
+          ሺ ዓመት ያኑርሽ፣ መልካም ልደት! ዘመንሽን ይባርክልሽ።
+          በጣም አሪፍ ሰው ነሽ። አብረን የፈጠርናቸው ሳቆች፣
+          የተጋራናቸው ትዝታዎችና የትምህርት ቤት ጊዜያችን
+          ለእኔ በጣም ውድ ናቸው።
+          ይህ ዓመት የምትመኚውን ሁሉ የምታገኚበት፣
+          ህልሞችሽ የሚሳኩበትና በደስታ የምትሞላበት
+          ይሁንልሽ። ሁሌም ፈገግ በይ፣ ደስተኛ ሁኚ።
+          በሕይወትሽ መልካም ነገር ሁሉ ይድረስሽ።
+          መልካም ልደት! ❤️
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHOTO BREAK -->
+  <section class="photo-break photo-section">
+    <div>
+      <h2>More Smiles. More Memories. More Happiness. 💕</h2>
+    </div>
+  </section>
+
+  <!-- GAMES -->
+  <section class="content-section games-section photo-section" id="games">
+    <div class="section-inner">
+      <h2 class="section-heading">Birthday Fun Zone 🎮</h2>
+      <p class="section-subtitle">
+        No homework today! Just fun, surprises and a little bit of birthday magic.
+      </p>
+
+      <div class="game-grid">
+
+        <!-- GIFT GAME -->
+        <div class="game-card">
+          <div class="game-icon">🎁</div>
+          <h3>Mystery Gift</h3>
+          <p>
+            A mystery gift is waiting. Tap the button and discover
+            your birthday surprise!
+          </p>
+          <button class="primary-btn" id="giftButton">Open Gift 🎀</button>
+          <div class="game-result" id="giftResult" aria-live="polite"></div>
+        </div>
+
+        <!-- CAKE GAME -->
+        <div class="game-card">
+          <div class="game-icon">🎂</div>
+          <h3>Make a Wish</h3>
+          <p>
+            Every birthday deserves a beautiful wish.
+            Tap the cake and make yours!
+          </p>
+          <button class="primary-btn" id="cakeButton">Make a Wish ✨</button>
+          <div class="game-result" id="cakeResult" aria-live="polite"></div>
+        </div>
+
+        <!-- HEART GAME -->
+        <div class="game-card">
+          <div class="game-icon">💗</div>
+          <h3>Find the Hidden Hearts</h3>
+          <p>
+            Three little hearts are hidden. Find all three
+            to unlock a friendship message!
+          </p>
+
+          <div class="heart-board" id="heartHunt">
+            <button class="heart-cell" aria-label="Hidden heart box 1">?</button>
+            <button class="heart-cell" aria-label="Hidden heart box 2">?</button>
+            <button class="heart-cell" aria-label="Hidden heart box 3">?</button>
+            <button class="heart-cell" aria-label="Hidden heart box 4">?</button>
+            <button class="heart-cell" aria-label="Hidden heart box 5">?</button>
+            <button class="heart-cell" aria-label="Hidden heart box 6">?</button>
+            <button class="heart-cell" aria-label="Hidden heart box 7">?</button>
+            <button class="heart-cell" aria-label="Hidden heart box 8">?</button>
+            <button class="heart-cell" aria-label="Hidden heart box 9">?</button>
+          </div>
+
+          <div class="game-result" id="huntCounter">Hearts found: 0 / 3</div>
+          <button class="secondary-btn" id="resetHunt">Play Again ↻</button>
+          <div class="game-result" id="huntResult"></div
